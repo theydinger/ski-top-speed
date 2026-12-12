@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski Top Speed Privacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE formal document for app users and App Review: calm, exact, scannable
+   IDEA the app's own settings/legal screen, printed: same navy, same speed-ramp blues
+   PICTURE a data-flow plate: everything kept on the iPhone, three narrow exits labelled with exactly what is sent
+   COLOUR navy ground (night) / white ground (day), ice-blue accent from the app, ramp blues for the exits
+   TYPE Inter Tight 800 titles + Inter text
+   LAYOUT title + verdict across the top, plate full width beneath; then one reading column of sections; phone stacks plate */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b1220,#f2f6ff);--muted:light-dark(#4a5a78,#8a9bbf);--card:light-dark(#f2f6fc,#141e33);--edge:light-dark(#d6e0ef,#22304d);--accent:light-dark(#1757ac,#38bdf8);--r1:#1757ac;--r2:#338ced;--r3:#9dc8f7}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+header svg{width:76px;height:76px;border-radius:18px}
+h1{font:800 clamp(32px,5vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0}
+.verdict{font-size:clamp(19px,2.4vw,23px);line-height:1.45;margin:28px 0 0;max-width:46em}
+.verdict strong{color:var(--accent)}
+.plate{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;margin-top:32px;border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+.phone{background:var(--card);padding:24px}
+.phone h2,.exits h2{font:700 18px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 14px}
+.phone ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px}
+.phone li{background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:9px 12px;font-size:15px}
+.phone p{color:var(--muted);font-size:14px;margin:14px 0 0}
+.exits{padding:24px;display:flex;flex-direction:column;gap:12px}
+.exit{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.exit .arrow{height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700}
+.exit b{display:block;font-weight:600}
+.exit span{color:var(--muted);font-size:14px}
+main{max-width:44em}
+section{margin-top:44px}
+h2.sec{font:800 26px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+h3{font-size:17px;margin:26px 0 4px}
+p,li{max-width:68ch}
+ul.plain{padding-left:1.2em}
+ul.plain li{margin:6px 0}
+a{color:var(--accent)}
+.note{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-weight:500}
+details{border-top:1px solid var(--edge);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--edge)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+footer{color:var(--muted);font-size:14px;margin-top:56px;border-top:1px solid var(--edge);padding-top:18px}
+@media(max-width:700px){.plate{grid-template-columns:minmax(0,1fr)}header svg{width:60px;height:60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="Ski Top Speed icon">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305A"/><stop offset="1" stop-color="#0B1220"/></linearGradient></defs>
+      <rect width="1024" height="1024" fill="url(#g)"/>
+      <g id="dial" fill="none" stroke-width="78"></g>
+      <path d="M0 1024 L0 850 L150 760 L270 830 L420 690 L575 805 L705 730 L860 830 L1024 755 L1024 1024 Z" fill="#24467A"/>
+      <path d="M0 1024 L0 935 L230 865 L390 912 L570 855 L770 920 L1024 872 L1024 1024 Z" fill="#132A4C"/>
+      <path id="needle" fill="#fff"/><circle cx="512" cy="470" r="36" fill="#fff"/><circle cx="512" cy="470" r="15" fill="#0B1220"/>
+    </svg>
+    <div>
+      <h1>Ski Top Speed: privacy &amp; support</h1>
+      <p class="sub">Privacy policy effective December 7, 2026</p>
+    </div>
+  </header>
+
+  <p class="verdict"><strong>Your ski days stay on your iPhone.</strong> Ski Top Speed has no account, no ads, no analytics and no tracking, and the developer never receives your location or your data. A few features ask Apple or OpenStreetMap for map information, as shown below.</p>
+
+  <div class="plate" aria-label="Where your data goes">
+    <div class="phone">
+      <h2>Kept only on your iPhone</h2>
+      <ul>
+        <li>GPS locations while tracking</li>
+        <li>Barometer altitude readings</li>
+        <li>Top speeds, runs and lift rides</li>
+        <li>Distance and vertical</li>
+        <li>Your map tracks and replays</li>
+        <li>Personal records and history</li>
+        <li>Raw GPS log (only if you turn it on)</li>
+        <li>Downloaded trail maps</li>
+      </ul>
+      <p>Stored in the app’s private storage. Deleting the app deletes all of it.</p>
+    </div>
+    <div class="exits">
+      <h2>The only things that leave it</h2>
+      <div class="exit"><div class="arrow" style="background:var(--r1)">→</div><div><b>Apple Maps</b><span>The area of the map you are looking at, to load map images.</span></div></div>
+      <div class="exit"><div class="arrow" style="background:var(--r2)">→</div><div><b>Apple place names</b><span>One point per ski day (where you hit your top speed), to show a town name such as “Vail, Colorado”.</span></div></div>
+      <div class="exit"><div class="arrow" style="background:var(--r3);color:#0b1220">→</div><div><b>OpenStreetMap trail data</b><span>Only at resorts not built into the app: a rectangle about 20 km across around you, once, to download trail names. Never your track.</span></div></div>
+      <div class="exit"><div class="arrow" style="background:var(--edge);color:var(--ink)">↗</div><div><b>Anything you share</b><span>A share card or GPS export goes only where you choose to send it.</span></div></div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Sections"><a href="#privacy">Privacy policy</a><a href="#support">Support &amp; questions</a></nav>
+
+  <main>
+    <section id="privacy">
+      <h2 class="sec">Privacy policy</h2>
+      <p>This policy covers the Ski Top Speed iPhone app (“the app”). It explains what the app uses, where that information is kept, and when anything is sent off your phone.</p>
+
+      <h3>Information the app uses</h3>
+      <ul class="plain">
+        <li><b>Location.</b> While you track a ski day, the app reads your phone’s GPS to measure speed, distance and runs. With “Always” access it keeps recording while your phone is locked. It does not use your location when you are not tracking, except when you tap “Download trails for where I am” in Settings.</li>
+        <li><b>Motion &amp; Fitness (barometer).</b> Air-pressure readings measure altitude changes for runs, lifts and vertical.</li>
+        <li><b>Notifications.</b> Alerts for a new top speed are created on your phone. No push notification service is used.</li>
+      </ul>
+      <p>All of this, and everything calculated from it, is stored in the app’s private storage on your iPhone. It may be included in your iCloud or computer backup if you have backups turned on, under Apple’s terms.</p>
+
+      <h3>What the developer collects</h3>
+      <p>Nothing. The app has no account or sign-in, and contains no analytics, advertising, crash-reporting or tracking software. The developer has no server that receives data from the app.</p>
+
+      <h3>Services the app contacts</h3>
+      <ul class="plain">
+        <li><b>Apple Maps</b> shows the map of your day. Apple receives the map area being displayed. <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a> applies.</li>
+        <li><b>Apple’s geocoding service</b> turns one location per ski day (where you reached your top speed) into a place name. Apple’s privacy policy applies.</li>
+        <li><b>The Overpass API</b> (overpass-api.de), a public OpenStreetMap service, supplies trail names for resorts that are not built into the app. The request contains only a rectangular area about 20 km across. It has no identifier and is not your track. Like any website, the server can see your IP address. About 200 popular resorts are built in and need no request at all.</li>
+      </ul>
+
+      <h3>Sharing and exports</h3>
+      <p>When you share a ski-day card or export your raw GPS log, iOS’s share sheet sends it to the app or person you pick. Nothing is shared automatically.</p>
+
+      <h3>Deleting your data</h3>
+      <p>Delete single runs or whole days in the app, reset today in Settings, or delete the app to remove everything. Because the developer holds no copy, there is nothing else to request.</p>
+
+      <h3>Children</h3>
+      <p>The app collects no personal information from anyone, including children.</p>
+
+      <h3>Changes</h3>
+      <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+    </section>
+
+    <section id="support">
+      <h2 class="sec">Support &amp; questions</h2>
+      <details open><summary>How do I get the most accurate top speed?</summary>
+        <p>Keep Precise Location on (Settings → Privacy &amp; Security → Location Services → Ski Top Speed), set location access to “Always”, and start tracking before your first run. Carry your phone in an inside pocket. Cold batteries drain fast and can shut the phone off.</p></details>
+      <details><summary>Why is my top speed lower than another app’s?</summary>
+        <p>Ski Top Speed throws out GPS glitches. A speed only counts when two readings in a row agree, the speed-up is physically possible, and it matches how far you actually moved. Apps that report a single reading can show spikes you never skied.</p></details>
+      <details><summary>Tracking stops when my phone is locked</summary>
+        <p>Set location access to “Always” in iOS Settings (Privacy &amp; Security → Location Services → Ski Top Speed). With “While Using the App”, the app has to stay open on screen.</p></details>
+      <details><summary>A run doesn’t have a trail name</summary>
+        <p>Names come from OpenStreetMap. At resorts that aren’t built in, the app downloads trails the first time you track there with internet. You can also tap Settings → “Download trails for where I am”, for example on hotel Wi-Fi the night before. Off-piste runs have no name.</p></details>
+      <details><summary>A car ride or a hike was counted as a run</summary>
+        <p>On the day’s page, press and hold the run and choose Delete. Totals and top speed are recalculated without it.</p></details>
+      <details><summary>How much battery does it use?</summary>
+        <p>Continuous GPS uses battery much like a navigation app does, and cold weather shortens battery life a lot. Start the day fully charged, keep your phone warm in an inside pocket, and stop tracking when you’re done.</p></details>
+    </section>
+  </main>
+
+  <footer>Trail data © OpenStreetMap contributors, available under the Open Database License, via OpenSkiMap.</footer>
+</div>
+<script>
+{
+  const ramp = ['#1757AC','#2370CD','#338CED','#6AABF1','#9DC8F7','#CCE3FD'];
+  const cx = 512, cy = 470, r = 330, rad = d => d * Math.PI / 180;
+  const pt = (rr, d) => [cx + rr * Math.cos(rad(d)), cy - rr * Math.sin(rad(d))];
+  const seg = 240 / ramp.length;
+  const dial = document.getElementById('dial');
+  dial.innerHTML = ramp.map((c, i) => {
+    const a0 = 210 - i * seg - (i ? 1.5 : 0), a1 = 210 - (i + 1) * seg + (i < ramp.length - 1 ? 1.5 : 0);
+    const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
+    return `<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" stroke="${c}"/>`;
+  }).join('');
+  const [tx, ty] = pt(240, 28), [lx, ly] = pt(28, 118), [rx, ry] = pt(28, -62), [bx, by] = pt(66, 208);
+  document.getElementById('needle').setAttribute('d', `M${tx} ${ty} L${lx} ${ly} L${bx} ${by} L${rx} ${ry} Z`);
+  // Links from the App Store use #privacy and #support.
+  const go = () => { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); };
+  window.addEventListener('hashchange', go);
+  go();
+}
+</script>
+</body>
+</html>
